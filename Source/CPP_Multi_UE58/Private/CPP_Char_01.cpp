@@ -24,33 +24,34 @@ void ACPP_Char_01::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 ///////////////////////////////////////////////////////	///////////// /////////////
 
 // first step of replication of an "Action" in network. Call server to run replication functions
-void ACPP_Char_01::DetectItem_01() {
+void ACPP_Char_01::DetectItem_01(int ID) {
 	UE_LOG(LogTemp, Log, TEXT(" ktx || Char_01-->> I ----   DetectItem_01 called from BP"));
-	Server_Detect_01();
+	Server_Detect_01(ID);
 }
 
 ////////////////////////////////////////////////////////
 //// SERVER  /// SERVER  //// SERVER  ///////////////////
 //
-bool ACPP_Char_01::Server_Detect_01_Validate() {
+bool ACPP_Char_01::Server_Detect_01_Validate(int ID) {
 	return true;
 }
 
-void ACPP_Char_01::Server_Detect_01_Implementation() {
+void ACPP_Char_01::Server_Detect_01_Implementation(int ID) {
 	UE_LOG(LogTemp, Log, TEXT(" ktx || Char_01-->> II ----   Server_Detect_01_Implementation called from SERVER"));
-	Multi_Detect_01();
+	Multi_Detect_01(ID);
 }
 
 ////////////////////////////////////////////////////////
 // MULTICAST //// MULTICAST //// MULTICAST //////////////
 
-bool ACPP_Char_01::Multi_Detect_01_Validate() {
+bool ACPP_Char_01::Multi_Detect_01_Validate(int ID) {
 	return true;
 }
 
-void ACPP_Char_01::Multi_Detect_01_Implementation() {
+void ACPP_Char_01::Multi_Detect_01_Implementation(int ID) {
 	UE_LOG(LogTemp, Log, TEXT(" ktx || Char_01-->> III ----   Char_01-->> Multi_Detect_01_Implementation ---  Multicast"));
 	MonitorNetworkData();
+	ActivateDetection(ID); // blueprint event call
 }
 
 ////////////////////////////////////////////////////////
@@ -74,9 +75,8 @@ void ACPP_Char_01::MonitorNetworkData() {
 	UE_LOG(LogTemp, Log, TEXT(" ktx		     "));
 	UE_LOG(LogTemp, Log, TEXT(" ktx		     "));
 
-	ActivateDetection(); // blueprint event call
 }
 
-void ACPP_Char_01::ActivateDetection_Implementation() {
-	UE_LOG(LogTemp, Log, TEXT("ktx    ---- Char_01-->> ActivateDetection "));
-}
+//void ACPP_Char_01::ActivateDetection_Implementation(const int& ID) {
+//	UE_LOG(LogTemp, Log, TEXT("ktx    ---- Char_01-->> ActivateDetection "));
+//}

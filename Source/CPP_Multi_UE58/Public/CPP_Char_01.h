@@ -15,12 +15,12 @@ public:
 	ACPP_Char_01();
 
 	// CPP_Char_01 event 
-	UFUNCTION(BlueprintNativeEvent, Category = "Char_01 Event")
-	void ActivateDetection();
+	UFUNCTION(BlueprintImplementableEvent, Category = "Char_01 Event")
+	void ActivateDetection(const int& ID);
 
 	// CPP_Char_01 function 
 	UFUNCTION(BlueprintCallable, Category = "Char_01 Function")
-	void DetectItem_01();
+	void DetectItem_01(int ID);
 
 
 protected:
@@ -28,15 +28,15 @@ protected:
 
 	// 3 functions on Server
 	UFUNCTION(Server, Reliable, WithValidation)
-	void Server_Detect_01();
-	bool Server_Detect_01_Validate();
-	void Server_Detect_01_Implementation();
+	void Server_Detect_01(int ID);
+	bool Server_Detect_01_Validate(int ID);
+	void Server_Detect_01_Implementation(int ID);
 
 	// 3 functions on multicast
 	UFUNCTION(NetMulticast, Reliable, WithValidation)
-	void Multi_Detect_01();
-	bool Multi_Detect_01_Validate();
-	void Multi_Detect_01_Implementation();
+	void Multi_Detect_01(int ID);
+	bool Multi_Detect_01_Validate(int ID);
+	void Multi_Detect_01_Implementation(int ID);
 
 public:	
 	virtual void Tick(float DeltaTime) override;
