@@ -13,8 +13,7 @@ Home: www.kataxwork.com<br>
 
 This application:
 
-> Activate objects using Blueprint in network<br>
-> Activate objects using C++ in network<br>
+> Activate objects and send data by using Blueprint and C++ in network <br>
 > Using widget to send data in network <br>
 > Using parent class to inherit and run network replication events <br>
 
